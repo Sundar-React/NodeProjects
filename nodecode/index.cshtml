@@ -1,0 +1,115 @@
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+
+@{
+    ViewData["Title"] = "Index";
+}
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>  
+
+<script type="text/javascript">  
+    $(document).ready(() => {  
+
+             
+
+         $('#btnGet').click(() => {  
+               $.ajax({  
+                    type: "GET",  
+                    url: "/Emp/AjaxGetCall", 
+                    contentType: "application/json; charset=utf-8",  
+                    dataType: "json",
+                    success: (data) => {  
+                        console.log(data); 
+                    },  
+                    error: function() {  
+                        console.log("Error occured!!");
+                    }  
+                });  
+           
+        });  
+
+
+        $('#btnInsert').click(() => {  
+            var Employee =
+                [{
+                    EmpId : 11,
+                    EmpName : 'txtName',
+                    EmpAddress : 'txtDesignation'
+                }, {
+                    EmpId : 12,
+                    EmpName : 'txtName',
+                    EmpAddress : 'txtDesignation'
+                }, {
+                    EmpId : 13,
+                    EmpName : 'txtName',
+                    EmpAddress : 'txtDesignation'
+                }, {
+                    EmpId : 14,
+                    EmpName : 'txtName',
+                    EmpAddress : 'txtDesignation'
+                }];
+     
+               $.ajax({  
+                    type: "POST",  
+                    url: "/Emp/Insert", 
+                    data: JSON.stringify({ Employee }),
+                    contentType: "application/json; charset=utf-8",  
+                    dataType: "json",
+                    success: (data) => {  
+                        console.log(data); 
+                    },  
+                    error: () => {  
+                        console.log("Error occured!!");
+                    }  
+                });  
+           
+        });  
+
+        $('#btnUpdate').click(() => {  
+               $.ajax({  
+                    type: "PUT",  
+                    url: "/Emp/Update", 
+                    contentType: "text/plain",
+                    dataType: "text",  
+                    success: (data) => {  
+                        console.log(data); 
+                    },  
+                    error: function() {  
+                        console.log("Error occured!!");
+                    }  
+                });  
+           
+        });  
+
+        $('#btnDelete').click(() => {  
+              $.ajax({  
+                    type: "DELETE",  
+                    url: "/Emp/Delete", 
+                    contentType: "text/plain",
+                    dataType: "text",  
+                    success: (data) => {  
+                        console.log(data); 
+                    },  
+                    error: function() {  
+                        console.log("Error occured!!");
+                    }  
+                });  
+           
+        });  
+    });  
+</script>
+
+<h1>Index</h1>
+<p>Id @ViewBag.id </p>
+<p>Name @ViewBag.name </p>
+<p>Address @ViewBag.address </p>
+<button id="btnGet" value="Get">Get</button>  
+<button id="btnInsert" value="Insert" >Insert</button>  
+<button id="btnUpdate" value="Update" >Update</button>  
+<button id="btnDelete" value="Delete" >Delete</button>  
+
+
+  
+
+
